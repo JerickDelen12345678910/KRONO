@@ -47,10 +47,8 @@
           </linearGradient>
         </defs>
 
-        {/* Ground contact shadow directly under feet */}
         <ellipse className="rig-floor-shadow" cx="100" cy="204" rx="34" ry="6.5" fill="rgba(2, 6, 23, 0.42)" />
 
-        {/* Seamless Legs anchored deep inside torso hip sockets */}
         <g className="rig-leg-left">
           <rect x="74" y="140" width="19" height="50" rx="9.5" fill={`url(#limbGrad-${uid})`} />
           <rect x="68" y="182" width="26" height="14" rx="7" fill={`url(#suitGrad-${uid})`} />
@@ -61,7 +59,6 @@
           <rect x="106" y="182" width="26" height="14" rx="7" fill={`url(#suitGrad-${uid})`} />
         </g>
 
-        {/* Explorer Backpack for Atlas */}
         {variant === 'atlas' && (
           <g className="rig-backpack">
             <rect x="128" y="84" width="26" height="58" rx="12" fill={`url(#suitGrad-${uid})`} />
@@ -69,7 +66,6 @@
           </g>
         )}
 
-        {/* Left Arm anchored inside shoulder socket */}
         <g className="rig-arm-left">
           <path
             d="M 64 98 C 42 98, 32 82, 36 62"
@@ -90,16 +86,13 @@
           )}
         </g>
 
-        {/* Solid Seamless 3D Capsule Body & Head */}
         <g className="rig-torso">
           <rect x="52" y="34" width="96" height="132" rx="48" fill={`url(#bodyGrad-${uid})`} />
-          {/* Fitted Athletic/Academic Suit */}
           <path
             d="M 53 102 C 66 116, 134 116, 147 102 L 147 124 C 147 150, 128 166, 100 166 C 72 166, 53 150, 53 124 Z"
             fill={`url(#suitGrad-${uid})`}
           />
 
-          {/* Titan Headband */}
           {variant === 'titan' && (
             <path
               d="M 53 66 C 74 56, 126 56, 147 66 L 146 80 C 126 70, 74 70, 54 80 Z"
@@ -107,7 +100,6 @@
             />
           )}
 
-          {/* Atlas Explorer Cap */}
           {variant === 'atlas' && (
             <g className="rig-cap">
               <path d="M 52 72 C 52 40, 148 40, 148 72 Z" fill={`url(#suitGrad-${uid})`} />
@@ -117,7 +109,6 @@
             </g>
           )}
 
-          {/* Expressive Face */}
           <g className="rig-face">
             {variant === 'titan' ? (
               <>
@@ -146,7 +137,6 @@
           </g>
         </g>
 
-        {/* Right Arm anchored inside shoulder socket */}
         <g className="rig-arm-right">
           {action === 'wave' ? (
             <>
@@ -177,7 +167,6 @@
           )}
         </g>
 
-        {/* Full Overhead Olympic Barbell for Titan (moves smoothly up & down together) */}
         {variant === 'titan' && (
           <g className="rig-barbell-assembly">
             <rect x="16" y="54" width="168" height="8" rx="4" fill={`url(#metalGrad-${uid})`} />
@@ -188,7 +177,6 @@
           </g>
         )}
 
-        {/* Holographic Schedule Tablet for Chrono */}
         {variant === 'chrono' && (
           <g className="rig-holo-tablet">
             <rect

@@ -246,6 +246,15 @@ function KronoSplashGate({ children }) {
               <div className="krono-skel-line med" />
             </div>
 
+            <div className="krono-splash-skeleton" aria-hidden="true">
+              <div className="krono-skel-row">
+                <span className="krono-skel-pill" />
+                <span className="krono-skel-line short" />
+              </div>
+              <div className="krono-skel-line" />
+              <div className="krono-skel-line med" />
+            </div>
+
             <div className="krono-chrono-footer">
               All-in-one organizer · Keep moving forward
             </div>
@@ -273,4 +282,5 @@ createRoot(document.getElementById('root')).render(
     </ThemeProvider>
   </StrictMode>
 );
+
 

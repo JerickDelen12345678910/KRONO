@@ -175,7 +175,7 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
             String mode = detectMode(active);
             applyModeVisuals(views, mode, rem + "m left");
 
-            views.setTextViewText(R.id.widget_time, "NOW â€¢ " + to12h(start) + " â€“ " + to12h(end));
+            views.setTextViewText(R.id.widget_time, "NOW Ã¢â‚¬Â¢ " + to12h(start) + " Ã¢â‚¬â€œ " + to12h(end));
             views.setTextViewText(R.id.widget_title, displayCode);
             if (!location.isEmpty()) {
                 views.setTextViewText(R.id.widget_location, location);
@@ -199,7 +199,7 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
             String mode = detectMode(next);
             applyModeVisuals(views, mode, "UP NEXT");
 
-            views.setTextViewText(R.id.widget_time, "NEXT â€¢ " + to12h(start) + " â€“ " + to12h(end));
+            views.setTextViewText(R.id.widget_time, "NEXT Ã¢â‚¬Â¢ " + to12h(start) + " Ã¢â‚¬â€œ " + to12h(end));
             views.setTextViewText(R.id.widget_title, displayCode);
             if (!location.isEmpty()) {
                 views.setTextViewText(R.id.widget_location, location);
@@ -302,4 +302,5 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
         }
     }
 }
+
 

@@ -11,7 +11,6 @@
     android:paddingEnd="13dp"
     android:paddingBottom="10dp">
 
-    <!-- Top Row: Clean Brand + Live Status Tag -->
     <LinearLayout
         android:id="@+id/widget_top_bar"
         android:layout_width="match_parent"
@@ -48,7 +47,6 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Main Content: Seamless Mascot + High-Contrast Time & Schedule Hierarchy -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -72,7 +70,6 @@
             android:gravity="center_vertical"
             android:orientation="vertical">
 
-            <!-- Highlighted Time Strip -->
             <TextView
                 android:id="@+id/widget_time"
                 android:layout_width="wrap_content"
@@ -89,7 +86,6 @@
                 android:textSize="10.5sp"
                 android:textStyle="bold" />
 
-            <!-- Primary Subject / Schedule Title -->
             <TextView
                 android:id="@+id/widget_title"
                 android:layout_width="match_parent"
@@ -102,7 +98,6 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- Room / Location -->
             <TextView
                 android:id="@+id/widget_location"
                 android:layout_width="match_parent"
@@ -115,7 +110,6 @@
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
-            <!-- Up Next Summary -->
             <TextView
                 android:id="@+id/widget_subtitle"
                 android:layout_width="match_parent"

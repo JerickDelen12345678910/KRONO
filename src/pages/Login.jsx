@@ -37,7 +37,6 @@ export function Login() {
         <img src="/favicon.svg" alt="" className="krono-login-watermark" />
       </div>
 
-      {/* Top Duo: 2 distinct mascots (Chrono waving + Titan barbell lifting — zero duplicate of bottom walker) */}
       <div className="krono-top-duo-stage" aria-hidden="true">
         <Krono3DMascot variant="chrono" action="wave" size={108} />
         <Krono3DMascot variant="titan" action="lift" size={114} />
@@ -85,7 +84,6 @@ export function Login() {
         </div>
       </div>
 
-      {/* Single Walking Atlas Mascot at the bottom */}
       <div className="krono-bottom-walk-track" aria-hidden="true">
         <div className="krono-articulated-walker">
           <Krono3DMascot variant="atlas" action="walk" size={96} />
