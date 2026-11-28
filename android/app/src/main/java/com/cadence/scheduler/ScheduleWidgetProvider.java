@@ -83,24 +83,16 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
         boolean isVeryShort = minHeight < 76;
         boolean isNarrow = minWidth < 190;
 
-        // Time & Schedule Title MUST ALWAYS remain visible at every widget size
         views.setViewVisibility(R.id.widget_time, View.VISIBLE);
         views.setViewVisibility(R.id.widget_title, View.VISIBLE);
-
-        // Top bar hides only when vertically very compact so Time + Schedule get full height
         views.setViewVisibility(R.id.widget_top_bar, isVeryShort ? View.GONE : View.VISIBLE);
         views.setViewVisibility(R.id.widget_brand, isNarrow ? View.GONE : View.VISIBLE);
-
-        // Mascot hides only if width is ultra-narrow (< 165dp) so text never gets squeezed
-        views.setViewVisibility(R.id.widget_mascot_frame, minWidth < 165 ? View.GONE : View.VISIBLE);
-
-        // Secondary lines collapse gracefully on short heights while preserving Time & Title
+        views.setViewVisibility(R.id.widget_mascot, minWidth < 165 ? View.GONE : View.VISIBLE);
         views.setViewVisibility(R.id.widget_location, (!isShort && hasLocation) ? View.VISIBLE : View.GONE);
         views.setViewVisibility(R.id.widget_subtitle, isVeryShort ? View.GONE : View.VISIBLE);
 
-        // Responsive text sizing
         views.setTextViewTextSize(R.id.widget_time, android.util.TypedValue.COMPLEX_UNIT_SP, isNarrow ? 9.5f : 10.5f);
-        views.setTextViewTextSize(R.id.widget_title, android.util.TypedValue.COMPLEX_UNIT_SP, isShort ? 13.5f : 15.5f);
+        views.setTextViewTextSize(R.id.widget_title, android.util.TypedValue.COMPLEX_UNIT_SP, isShort ? 14f : 16f);
     }
 
     private static void updateSingleWidget(Context context, AppWidgetManager manager, int widgetId) {
@@ -183,10 +175,10 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
             String mode = detectMode(active);
             applyModeVisuals(views, mode, rem + "m left");
 
-            views.setTextViewText(R.id.widget_time, "NOW • " + to12h(start) + " – " + to12h(end));
+            views.setTextViewText(R.id.widget_time, "NOW â€¢ " + to12h(start) + " â€“ " + to12h(end));
             views.setTextViewText(R.id.widget_title, displayCode);
             if (!location.isEmpty()) {
-                views.setTextViewText(R.id.widget_location, "ðŸ“ " + location);
+                views.setTextViewText(R.id.widget_location, location);
             }
 
             String nextLine = next != null
@@ -207,10 +199,10 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
             String mode = detectMode(next);
             applyModeVisuals(views, mode, "UP NEXT");
 
-            views.setTextViewText(R.id.widget_time, "NEXT • " + to12h(start) + " – " + to12h(end));
+            views.setTextViewText(R.id.widget_time, "NEXT â€¢ " + to12h(start) + " â€“ " + to12h(end));
             views.setTextViewText(R.id.widget_title, displayCode);
             if (!location.isEmpty()) {
-                views.setTextViewText(R.id.widget_location, "ðŸ“ " + location);
+                views.setTextViewText(R.id.widget_location, location);
             }
 
             String afterLine = afterNext != null
@@ -256,17 +248,17 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
     private static void applyModeVisuals(RemoteViews views, String mode, String statusTag) {
         if ("gym".equals(mode)) {
             views.setImageViewResource(R.id.widget_mascot, R.drawable.mascot_gym);
-            views.setTextViewText(R.id.widget_mode_badge, "â— FITNESS Â· " + statusTag);
+            views.setTextViewText(R.id.widget_mode_badge, "FITNESS • " + statusTag);
             views.setTextColor(R.id.widget_mode_badge, Color.parseColor("#FB923C"));
             views.setTextColor(R.id.widget_time, Color.parseColor("#FDBA74"));
         } else if ("map".equals(mode)) {
             views.setImageViewResource(R.id.widget_mascot, R.drawable.mascot_map);
-            views.setTextViewText(R.id.widget_mode_badge, "â— ROUTE Â· " + statusTag);
+            views.setTextViewText(R.id.widget_mode_badge, "ROUTE • " + statusTag);
             views.setTextColor(R.id.widget_mode_badge, Color.parseColor("#34D399"));
             views.setTextColor(R.id.widget_time, Color.parseColor("#6EE7B7"));
         } else {
             views.setImageViewResource(R.id.widget_mascot, R.drawable.mascot_schedule);
-            views.setTextViewText(R.id.widget_mode_badge, "â— SCHEDULE Â· " + statusTag);
+            views.setTextViewText(R.id.widget_mode_badge, "SCHEDULE • " + statusTag);
             views.setTextColor(R.id.widget_mode_badge, Color.parseColor("#38BDF8"));
             views.setTextColor(R.id.widget_time, Color.parseColor("#7DD3FC"));
         }
@@ -310,3 +302,4 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
         }
     }
 }
+

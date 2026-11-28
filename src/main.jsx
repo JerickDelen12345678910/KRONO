@@ -111,11 +111,10 @@ function FirstInstallReviewGate({ children }) {
           <span>KRONO</span>
         </div>
 
-        {/* Pure 3D Mascots: Titan lifting top-center, Chrono & waving Atlas greeting on sides */}
+        {/* Top Duo: Chrono waving greeting + Titan barbell lifting */}
         <div className="krono-standing-trio" aria-hidden="true">
-          <Krono3DMascot variant="chrono" action="idle" size={106} />
-          <Krono3DMascot variant="titan" action="lift" size={118} />
-          <Krono3DMascot variant="atlas" action="wave" size={108} />
+          <Krono3DMascot variant="chrono" action="wave" size={110} />
+          <Krono3DMascot variant="titan" action="lift" size={116} />
         </div>
 
         <div className="krono-onboard-card krono-login-card krono-onboard-card-centered">
@@ -238,6 +237,15 @@ function KronoSplashGate({ children }) {
               </div>
             </div>
 
+            <div className="krono-splash-skeleton" aria-hidden="true">
+              <div className="krono-skel-row">
+                <span className="krono-skel-pill" />
+                <span className="krono-skel-line short" />
+              </div>
+              <div className="krono-skel-line" />
+              <div className="krono-skel-line med" />
+            </div>
+
             <div className="krono-chrono-footer">
               All-in-one organizer · Keep moving forward
             </div>
@@ -265,3 +273,4 @@ createRoot(document.getElementById('root')).render(
     </ThemeProvider>
   </StrictMode>
 );
+

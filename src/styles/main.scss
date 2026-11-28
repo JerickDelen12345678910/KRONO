@@ -2476,3 +2476,254 @@ button, input, select, textarea {
   color: var(--cat-personal) !important;
   border-color: rgba(234, 179, 8, 0.35) !important;
 }
+
+// ============================================
+// BLUE-FAMILY COLOR CODING, DUO MASCOT MOTION, SKELETON SHIMMER & CLEAN COR CARDS
+// ============================================
+
+:root {
+  --blue-school: #2563eb;
+  --blue-school-soft: rgba(37, 99, 235, 0.14);
+  --blue-personal: #475569;
+  --blue-personal-soft: rgba(71, 85, 105, 0.15);
+  --blue-exercise: #1d4ed8;
+  --blue-exercise-soft: rgba(29, 78, 216, 0.15);
+  --blue-projects: #4338ca;
+  --blue-projects-soft: rgba(67, 56, 202, 0.15);
+  --blue-travel: #0284c7;
+  --blue-travel-soft: rgba(2, 132, 199, 0.15);
+}
+
+// Connected Blue-family color tokens for Scheduler, Legend, and Timeline
+.pill.is-primary,
+[data-color="primary"] {
+  background: var(--blue-school-soft) !important;
+  color: #38bdf8 !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+.pill.is-slate,
+[data-color="slate"] {
+  background: var(--blue-personal-soft) !important;
+  color: #94a3b8 !important;
+  border-color: rgba(148, 163, 184, 0.35) !important;
+}
+
+.pill.is-cobalt,
+[data-color="cobalt"] {
+  background: var(--blue-exercise-soft) !important;
+  color: #60a5fa !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+}
+
+.pill.is-indigo,
+[data-color="indigo"] {
+  background: var(--blue-projects-soft) !important;
+  color: #818cf8 !important;
+  border-color: rgba(129, 140, 248, 0.35) !important;
+}
+
+.pill.is-cyan,
+[data-color="cyan"] {
+  background: var(--blue-travel-soft) !important;
+  color: #22d3ee !important;
+  border-color: rgba(34, 211, 238, 0.35) !important;
+}
+
+.legend span[data-color="primary"] i { background: #38bdf8 !important; }
+.legend span[data-color="slate"] i { background: #94a3b8 !important; }
+.legend span[data-color="cobalt"] i { background: #60a5fa !important; }
+.legend span[data-color="indigo"] i { background: #818cf8 !important; }
+.legend span[data-color="cyan"] i { background: #22d3ee !important; }
+
+// Top Duo Mascot Stage (2 mascots on top, zero duplicate of bottom walking mascot)
+.krono-top-duo-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 10px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+// Articulated 3D Mascot Movements (Waving, Barbell Lifting, Walking)
+.krono-true-3d-rig.is-action-wave .rig-arm-right {
+  transform-origin: 136px 98px;
+  animation: kronoMascotWave 1.45s ease-in-out infinite;
+}
+
+.krono-true-3d-rig.is-action-lift .rig-barbell-assembly {
+  animation: kronoBarbellLift 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.krono-true-3d-rig.is-action-lift .rig-arm-left,
+.krono-true-3d-rig.is-action-lift .rig-arm-right {
+  animation: kronoArmsLift 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.krono-true-3d-rig.is-action-walk .rig-leg-left {
+  transform-origin: 83px 145px;
+  animation: kronoWalkStrideA 0.9s ease-in-out infinite;
+}
+
+.krono-true-3d-rig.is-action-walk .rig-leg-right {
+  transform-origin: 116px 145px;
+  animation: kronoWalkStrideB 0.9s ease-in-out infinite;
+}
+
+.krono-true-3d-rig.is-action-walk .rig-torso {
+  animation: kronoWalkBob 0.45s ease-in-out infinite;
+}
+
+@keyframes kronoMascotWave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-16deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-14deg); }
+}
+
+@keyframes kronoBarbellLift {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes kronoArmsLift {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes kronoWalkStrideA {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes kronoWalkStrideB {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+@keyframes kronoWalkBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+// Skeletal Shimmer Loading Screen Preview
+.krono-splash-skeleton {
+  width: min(300px, 84vw);
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.krono-skel-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.krono-skel-pill,
+.krono-skel-line {
+  display: block;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(30, 58, 95, 0.5) 25%, rgba(56, 189, 248, 0.28) 50%, rgba(30, 58, 95, 0.5) 75%);
+  background-size: 200% 100%;
+  animation: kronoSkeletonShimmer 1.35s ease-in-out infinite;
+}
+
+.krono-skel-pill { width: 52px; height: 14px; }
+.krono-skel-line { width: 100%; height: 11px; }
+.krono-skel-line.med { width: 72%; }
+.krono-skel-line.short { width: 45%; }
+
+@keyframes kronoSkeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// Clean COR Review Cards (fixes Ready pill overlapping select box + clean white-prominent look)
+.krono-cor-clean-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 14px !important;
+  border-radius: 14px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.krono-cor-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.krono-cor-check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.krono-cor-status-badge {
+  flex-shrink: 0;
+}
+
+.krono-cor-sound-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.krono-cor-sound-bar select {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+// Protein Calculator Evidence-Based Persuasive Guide
+.krono-protein-basis {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.07);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.krono-protein-basis b {
+  display: block;
+  color: var(--pri);
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.krono-protein-basis p {
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.krono-protein-basis ul {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--mu);
+}
+
+.krono-protein-basis li + li {
+  margin-top: 3px;
+}

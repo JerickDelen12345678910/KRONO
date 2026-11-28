@@ -6,17 +6,17 @@
     android:background="@drawable/widget_glass_bg"
     android:gravity="center_vertical"
     android:orientation="vertical"
-    android:paddingStart="11dp"
-    android:paddingTop="8dp"
-    android:paddingEnd="11dp"
-    android:paddingBottom="8dp">
+    android:paddingStart="13dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="13dp"
+    android:paddingBottom="10dp">
 
-    <!-- Top Bar: Brand + Live Mode Badge -->
+    <!-- Top Row: Clean Brand + Live Status Tag -->
     <LinearLayout
         android:id="@+id/widget_top_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="4dp"
+        android:layout_marginBottom="6dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -24,15 +24,10 @@
             android:id="@+id/widget_brand"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/widget_time_pill"
-            android:letterSpacing="0.14"
-            android:paddingStart="7dp"
-            android:paddingTop="2dp"
-            android:paddingEnd="7dp"
-            android:paddingBottom="2dp"
+            android:letterSpacing="0.16"
             android:text="KRONO"
-            android:textColor="#E0F2FE"
-            android:textSize="9.5sp"
+            android:textColor="#93C5FD"
+            android:textSize="10sp"
             android:textStyle="bold" />
 
         <TextView
@@ -45,20 +40,15 @@
             android:id="@+id/widget_mode_badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/widget_status_pill"
             android:ellipsize="end"
             android:maxLines="1"
-            android:paddingStart="8dp"
-            android:paddingTop="2dp"
-            android:paddingEnd="8dp"
-            android:paddingBottom="2dp"
-            android:text="• SCHEDULE · LIVE"
+            android:text="SCHEDULE • LIVE"
             android:textColor="#38BDF8"
             android:textSize="10sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Main Row: Mascot + Protected Time & Schedule Details (never clipped on resize) -->
+    <!-- Main Content: Seamless Mascot + High-Contrast Time & Schedule Hierarchy -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -66,22 +56,14 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <FrameLayout
-            android:id="@+id/widget_mascot_frame"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginEnd="10dp"
-            android:background="@drawable/widget_3d_icon_frame"
-            android:padding="3dp">
-
-            <ImageView
-                android:id="@+id/widget_mascot"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="Krono 3D Mascot"
-                android:scaleType="centerCrop"
-                android:src="@drawable/mascot_schedule" />
-        </FrameLayout>
+        <ImageView
+            android:id="@+id/widget_mascot"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_marginEnd="11dp"
+            android:contentDescription="Krono Mascot"
+            android:scaleType="fitCenter"
+            android:src="@drawable/mascot_schedule" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -90,7 +72,7 @@
             android:gravity="center_vertical"
             android:orientation="vertical">
 
-            <!-- Highlighted Time Pill (Always visible, never hidden) -->
+            <!-- Highlighted Time Strip -->
             <TextView
                 android:id="@+id/widget_time"
                 android:layout_width="wrap_content"
@@ -99,28 +81,28 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:paddingStart="8dp"
-                android:paddingTop="2dp"
+                android:paddingTop="2.5dp"
                 android:paddingEnd="8dp"
-                android:paddingBottom="2dp"
-                android:text="NOW · 7:00 AM – 9:00 AM"
-                android:textColor="#7DD3FC"
+                android:paddingBottom="2.5dp"
+                android:text="NOW • 7:00 AM - 9:00 AM"
+                android:textColor="#E0F2FE"
                 android:textSize="10.5sp"
                 android:textStyle="bold" />
 
-            <!-- Primary Title / Course Code (Always visible, scales cleanly) -->
+            <!-- Primary Subject / Schedule Title -->
             <TextView
                 android:id="@+id/widget_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="3dp"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="CS 201"
-                android:textColor="#F8FAFC"
-                android:textSize="15.5sp"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- Location / Room -->
+            <!-- Room / Location -->
             <TextView
                 android:id="@+id/widget_location"
                 android:layout_width="match_parent"
@@ -129,11 +111,11 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="Room 304"
-                android:textColor="#BAE6FD"
-                android:textSize="10.5sp"
+                android:textColor="#93C5FD"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
-            <!-- Upcoming / Secondary Info -->
+            <!-- Up Next Summary -->
             <TextView
                 android:id="@+id/widget_subtitle"
                 android:layout_width="match_parent"
@@ -143,7 +125,7 @@
                 android:maxLines="1"
                 android:text="Up next: MATH 210 (10:00 AM)"
                 android:textColor="#CBD5E1"
-                android:textSize="10sp" />
+                android:textSize="10.5sp" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

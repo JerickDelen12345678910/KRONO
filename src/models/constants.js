@@ -9,15 +9,15 @@ export const COLLECTIONS = freeze({
 export const MODULE = freeze({ SCHEDULER: 'scheduler', FITNESS: 'fitness', MAP: 'map' });
 export const USER_TYPES = freeze(['Student', 'Professional', 'Other']);
 
-// Scheduler — Distinct, high-contrast color tokens per category
+// Scheduler — Connected Blue-Family Palette (Royal Blue, Steel Slate-Blue, Cobalt, Indigo, Oceanic Cyan)
 export const CATEGORIES = freeze(['School', 'Personal', 'Exercise', 'Projects', 'Travel']);
-export const SCHEDULE_COLORS = freeze(['primary', 'slate', 'success', 'warning', 'violet']);
+export const SCHEDULE_COLORS = freeze(['primary', 'slate', 'cobalt', 'indigo', 'cyan']);
 export const CATEGORY_COLOR = freeze({
-  School: 'primary',     // Electric Blue (Classes & COR)
-  Exercise: 'warning',   // Energetic Orange (Gym & Workouts)
-  Travel: 'success',     // Emerald Mint (Routes & Commute)
-  Projects: 'violet',    // Royal Violet (Projects & Coding)
-  Personal: 'slate',     // Cool Slate (Personal & Errands)
+  School: 'primary',    // Classic Royal Blue (#2563EB / #38BDF8)
+  Personal: 'slate',    // Cool Steel Slate-Blue (#475569 / #94A3B8)
+  Exercise: 'cobalt',   // Deep Cobalt Blue (#1D4ED8 / #60A5FA)
+  Projects: 'indigo',   // Sapphire Indigo-Blue (#4338CA / #818CF8)
+  Travel: 'cyan',       // Oceanic Cyan-Blue (#0284C7 / #22D3EE)
 });
 export const PRIORITY = freeze(['low', 'medium', 'high']);
 export const REPEAT_TYPE = freeze({ NONE: 'none', DAILY: 'daily', WEEKLY: 'weekly', SELECTED_DAYS: 'selectedDays', CUSTOM: 'custom' });

@@ -71,38 +71,67 @@ function groupRows(text) {
 
 const sameDaySet = (a = [], b = []) => a.length === b.length && a.every((v, idx) => v === b[idx]);
 
-/** Merges consecutive sessions (e.g. 07:00-08:00 + 08:00-09:00) for the same subject & day into one clean block */
+/** Expands per-day, merges contiguous slots on each day (e.g. Mon 7-8 + Mon 8-9 -> Mon 7-9), then re-groups matching day sets */
 export function mergeConsecutiveSessions(sessions = []) {
-  const sorted = [...sessions].sort((a, b) => {
-    const codeCmp = String(a.code || '').localeCompare(String(b.code || ''));
+  const perDay = [];
+  for (const s of sessions) {
+    const days = Array.isArray(s.days) && s.days.length > 0 ? s.days : [null];
+    for (const d of days) {
+      perDay.push({ ...s, _day: d });
+    }
+  }
+
+  perDay.sort((a, b) => {
+    const codeCmp = String(a.code || '').trim().toUpperCase().localeCompare(String(b.code || '').trim().toUpperCase());
     if (codeCmp !== 0) return codeCmp;
-    const dayCmp = String((a.days || []).join(',')).localeCompare(String((b.days || []).join(',')));
+    const dayCmp = (a._day ?? -1) - (b._day ?? -1);
     if (dayCmp !== 0) return dayCmp;
     return String(a.startTime || '').localeCompare(String(b.startTime || ''));
   });
 
-  const merged = [];
-  for (const item of sorted) {
-    const prev = merged[merged.length - 1];
+  const mergedPerDay = [];
+  for (const item of perDay) {
+    const prev = mergedPerDay[mergedPerDay.length - 1];
     const sameSubject = prev
       && String(prev.code || '').trim().toUpperCase() === String(item.code || '').trim().toUpperCase()
       && String(prev.name || '').trim().toUpperCase() === String(item.name || '').trim().toUpperCase();
-    const sameDays = prev && sameDaySet(prev.days, item.days);
+    const sameDay = prev && prev._day === item._day;
     const isContiguous = prev && prev.endTime && item.startTime && prev.endTime === item.startTime;
 
-    if (sameSubject && sameDays && isContiguous) {
-      const rooms = [prev.room, item.room].filter(Boolean);
-      const uniqueRooms = [...new Set(rooms)];
+    if (sameSubject && sameDay && isContiguous) {
+      const uniqueRooms = [...new Set([prev.room, item.room].filter(Boolean))];
       prev.endTime = item.endTime;
       prev.room = uniqueRooms.join(' / ');
       prev.confidence = Math.min(prev.confidence ?? 1, item.confidence ?? 1);
-      const notes = [prev.reviewNote, item.reviewNote].filter(Boolean);
-      prev.reviewNote = [...new Set(notes)].join('; ');
+      prev.reviewNote = [...new Set([prev.reviewNote, item.reviewNote].filter(Boolean))].join('; ');
     } else {
-      merged.push({ ...item, days: [...(item.days || [])] });
+      mergedPerDay.push({ ...item });
     }
   }
-  return merged;
+
+  const grouped = [];
+  for (const slot of mergedPerDay) {
+    const existing = grouped.find((g) =>
+      String(g.code || '').trim().toUpperCase() === String(slot.code || '').trim().toUpperCase()
+      && String(g.name || '').trim().toUpperCase() === String(slot.name || '').trim().toUpperCase()
+      && g.startTime === slot.startTime
+      && g.endTime === slot.endTime
+      && g.room === slot.room,
+    );
+    if (existing) {
+      if (slot._day !== null && !existing.days.includes(slot._day)) {
+        existing.days = [...existing.days, slot._day].sort((a, b) => a - b);
+      }
+    } else {
+      const { _day, ...rest } = slot;
+      grouped.push({
+        ...rest,
+        id: `${rest.id}-m${grouped.length + 1}`,
+        days: _day !== null ? [_day] : [],
+      });
+    }
+  }
+  return grouped;
 }
 
 function parseRow(raw) {
@@ -222,3 +251,4 @@ export function parseCorText(text, { layoutId } = {}) {
     period: layout.parsePeriod ? layout.parsePeriod(text) : null,
   };
 }
+

@@ -37,17 +37,10 @@ export function Login() {
         <img src="/favicon.svg" alt="" className="krono-login-watermark" />
       </div>
 
-      {/* Pure 3D Mascots with zero edge shading: Titan top-center, Chrono & Atlas on sides */}
-      <div className="krono-scatter-stage" aria-hidden="true">
-        <div className="krono-login-pos-top">
-          <Krono3DMascot variant="titan" action="lift" size={114} />
-        </div>
-        <div className="krono-login-pos-left">
-          <Krono3DMascot variant="chrono" action="idle" size={102} />
-        </div>
-        <div className="krono-login-pos-right">
-          <Krono3DMascot variant="atlas" action="wave" size={104} />
-        </div>
+      {/* Top Duo: 2 distinct mascots (Chrono waving + Titan barbell lifting — zero duplicate of bottom walker) */}
+      <div className="krono-top-duo-stage" aria-hidden="true">
+        <Krono3DMascot variant="chrono" action="wave" size={108} />
+        <Krono3DMascot variant="titan" action="lift" size={114} />
       </div>
 
       <div className="login-card krono-login-card krono-login-card-clean">
@@ -92,7 +85,7 @@ export function Login() {
         </div>
       </div>
 
-      {/* True 3D Human-Like Walking Mascot (articulated swinging arms + alternating legs & feet) at bottom */}
+      {/* Single Walking Atlas Mascot at the bottom */}
       <div className="krono-bottom-walk-track" aria-hidden="true">
         <div className="krono-articulated-walker">
           <Krono3DMascot variant="atlas" action="walk" size={96} />

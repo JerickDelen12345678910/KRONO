@@ -213,18 +213,22 @@ export function CorUpload() {
           const low = needsReview(s);
           const currentSound = normalizeAlarmSound(s.alarmSound || bulkSound);
           return (
-            <div key={s.id} className={`cor-row${low ? ' warn' : ''}`} style={{ flexWrap: 'wrap', gap: '8px' }}>
-              <label className="d-flex align-items-start gap-2 flex-grow-1" style={{ cursor: 'pointer' }}>
-                <input type="checkbox" checked={picked.includes(s.id)} onChange={() => setPicked((p) => toggleSelection(p, s.id))} />
-                <span className="cor-main">
-                  <b>{subjectTitle(s)}</b>
-                  <small>{`${daysLabel(s.days)} · ${timeRange(s)}`}</small>
-                  <small>{detailLine(s)}</small>
-                  {low && s.reviewNote && <small className="cor-note">{s.reviewNote}</small>}
-                </span>
-              </label>
-              {low ? <Pill variant="warn">Review</Pill> : <Pill variant="ok">Ready</Pill>}
-              <div className="w-100 d-flex gap-2 align-items-center mt-1">
+            <div key={s.id} className={`cor-row krono-cor-clean-card${low ? ' warn' : ''}`}>
+              <div className="krono-cor-top-row">
+                <label className="krono-cor-check-label">
+                  <input type="checkbox" checked={picked.includes(s.id)} onChange={() => setPicked((p) => toggleSelection(p, s.id))} />
+                  <span className="cor-main">
+                    <b>{subjectTitle(s)}</b>
+                    <small>{`${daysLabel(s.days)} · ${timeRange(s)}`}</small>
+                    <small>{detailLine(s)}</small>
+                    {low && s.reviewNote && <small className="cor-note">{s.reviewNote}</small>}
+                  </span>
+                </label>
+                <div className="krono-cor-status-badge">
+                  {low ? <Pill variant="warn">Review</Pill> : <Pill variant="ok">Ready</Pill>}
+                </div>
+              </div>
+              <div className="krono-cor-sound-bar">
                 <select
                   value={currentSound}
                   onChange={(e) => setSubjectSound(s.id, e.target.value)}
@@ -234,7 +238,7 @@ export function CorUpload() {
                     <option key={opt.id} value={opt.id}>{opt.label}</option>
                   ))}
                 </select>
-                <Button type="button" variant="ghost" onClick={() => previewAlarmSound(currentSound)}>
+                <Button type="button" size="sm" variant="secondary" onClick={() => previewAlarmSound(currentSound)}>
                   Play
                 </Button>
               </div>
@@ -308,3 +312,4 @@ export function CorUpload() {
     </div>
   );
 }
+
