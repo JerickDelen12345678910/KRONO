@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import {
-  GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult,
+  GoogleAuthProvider, onAuthStateChanged, signInWithPopup,
   signInWithCredential, signOut as fbSignOut, deleteUser, reauthenticateWithPopup,
 } from 'firebase/auth';
 import { doc, getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
@@ -44,7 +44,6 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (!isFirebaseConfigured) return undefined;
-    getRedirectResult(auth).catch(() => {});
     return onAuthStateChanged(auth, async (u) => {
       setUser(u);
       setProfile(u ? await loadProfile(u) : null);
@@ -69,11 +68,7 @@ export function AuthProvider({ children }) {
           { cause: popupErr },
         );
       }
-      if (popupErr?.code === 'auth/operation-not-supported-in-this-environment') {
-        await signInWithRedirect(auth, provider);
-      } else {
-        throw popupErr;
-      }
+      throw popupErr;
     }
   }, []);
 
