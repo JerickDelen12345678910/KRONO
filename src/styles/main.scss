@@ -2789,3 +2789,197 @@ button, input, select, textarea {
 .krono-protein-basis p { margin: 0 0 6px; color: var(--ink); }
 .krono-protein-basis ul { margin: 0; padding-left: 16px; color: var(--mu); }
 .krono-protein-basis li + li { margin-top: 3px; }
+
+// ============================================
+// LOGIN CENTERED STACK FIX, TOP HEADER POLISH, MAP OVERFLOW FIX & OBJECT CLICK MOMENTUM
+// ============================================
+
+main.login.krono-login-screen {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 100dvh !important;
+  padding: 28px 18px 14px !important;
+  gap: 14px !important;
+}
+
+.krono-top-duo-stage {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  gap: 32px !important;
+  width: 100% !important;
+  margin-top: 8px !important;
+  margin-bottom: 4px !important;
+  z-index: 2 !important;
+  background: transparent !important;
+}
+
+.login-card.krono-login-card.krono-login-card-clean {
+  width: min(400px, 100%) !important;
+  max-width: 400px !important;
+  margin: 0 auto !important;
+  padding: 28px 24px !important;
+  z-index: 3 !important;
+}
+
+.krono-bottom-walk-track {
+  position: relative !important;
+  width: 100% !important;
+  height: 92px !important;
+  overflow: hidden !important;
+  margin-top: 4px !important;
+  background: transparent !important;
+}
+
+// Pure Borderless 3D Mascots (Zero circle shade, zero dark cover)
+.krono-true-3d-rig,
+.krono-true-3d-rig svg {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+// Floating 3D Companion with Object Click Momentum
+.krono-momentum-companion {
+  position: fixed;
+  right: 14px;
+  bottom: 82px;
+  z-index: 45;
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1.35, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.krono-momentum-companion:active {
+  transform: scale(0.9) rotate(-8deg) !important;
+}
+
+.krono-momentum-spring-body {
+  animation: kronoObjectMomentumPop 0.62s cubic-bezier(0.22, 1.4, 0.36, 1);
+  background: transparent !important;
+}
+
+@keyframes kronoObjectMomentumPop {
+  0% { transform: translateY(22px) scale(0.76) rotate(-14deg); }
+  45% { transform: translateY(-10px) scale(1.08) rotate(8deg); }
+  75% { transform: translateY(3px) scale(0.98) rotate(-3deg); }
+  100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+// Fix Map Recent History Long Coordinate Overflow
+.list-row {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.list-row .row-content {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.list-row .row-title,
+.list-row .row-subtitle {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+// Enhanced Top App Header (Matches Dark Blue Mode + Crisp Light Mode Adaptation)
+.app-head,
+header.top-bar,
+.krono-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.08) 0%, rgba(15, 23, 42, 0.02) 100%);
+  backdrop-filter: blur(12px);
+}
+
+[data-theme="dark"] .app-head,
+[data-theme="dark"] header.top-bar,
+[data-theme="dark"] .krono-header {
+  background: linear-gradient(180deg, rgba(15, 35, 66, 0.94) 0%, rgba(11, 20, 38, 0.88) 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.26);
+}
+
+// Professional View & Filters Legend Pills + Crisp Light/Dark Schedule Event Contrast
+.legend {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+.legend span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  border: 1px solid rgba(37, 99, 235, 0.28) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+:root:not([data-theme="dark"]) .legend span[data-color="primary"],
+:root:not([data-theme="dark"]) .tl-event[data-color="primary"] {
+  background: #DBEAFE !important;
+  color: #1E3A8A !important;
+  border-color: #93C5FD !important;
+}
+
+:root:not([data-theme="dark"]) .legend span[data-color="slate"],
+:root:not([data-theme="dark"]) .tl-event[data-color="slate"] {
+  background: #E2E8F0 !important;
+  color: #1E293B !important;
+  border-color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .tl-event[data-color="primary"] {
+  background: rgba(30, 64, 175, 0.42) !important;
+  color: #E0F2FE !important;
+  border-color: rgba(56, 189, 248, 0.48) !important;
+}
+
+// Sleek COR Sound Selector Pill
+.krono-cor-sound-bar select {
+  background: rgba(37, 99, 235, 0.08) !important;
+  color: var(--ink) !important;
+  border: 1px solid rgba(56, 189, 248, 0.34) !important;
+  font-weight: 600 !important;
+}
+
+// Upgraded Fitness Chart Tooltip
+.krono-chart-tooltip {
+  background: #0F172A;
+  color: #F8FAFC;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.35);
+}
+
+.krono-chart-tooltip span {
+  color: #93C5FD;
+  font-size: 10px;
+}

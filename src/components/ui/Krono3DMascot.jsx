@@ -4,51 +4,50 @@
   return (
     <div
       className={`krono-true-3d-rig is-${variant} is-action-${action} ${className}`.trim()}
-      style={{ width: `${size}px`, height: `${size}px` }}
+      style={{ width: `${size}px`, height: `${size}px`, background: 'transparent', boxShadow: 'none', border: 'none' }}
       aria-hidden="true"
     >
       <svg viewBox="0 0 200 220" width="100%" height="100%" fill="none" overflow="visible">
         <defs>
-          <radialGradient id={`bodyGrad-${uid}`} cx="36%" cy="28%" r="72%">
-            <stop offset="0%" stopColor="#CBE3FA" />
-            <stop offset="48%" stopColor="#6D93BD" />
-            <stop offset="86%" stopColor="#355070" />
-            <stop offset="100%" stopColor="#1E3047" />
+          <radialGradient id={`bodyGrad-${uid}`} cx="35%" cy="26%" r="72%">
+            <stop offset="0%" stopColor="#E0F2FE" />
+            <stop offset="42%" stopColor="#7DA6D4" />
+            <stop offset="82%" stopColor="#3B5B82" />
+            <stop offset="100%" stopColor="#1E3450" />
           </radialGradient>
 
-          <radialGradient id={`suitGrad-${uid}`} cx="35%" cy="25%" r="75%">
-            <stop offset="0%" stopColor="#3B5984" />
-            <stop offset="55%" stopColor="#1E3A5F" />
-            <stop offset="100%" stopColor="#0F233D" />
+          <radialGradient id={`suitGrad-${uid}`} cx="34%" cy="24%" r="76%">
+            <stop offset="0%" stopColor="#3B6294" />
+            <stop offset="55%" stopColor="#1D3B63" />
+            <stop offset="100%" stopColor="#0F2340" />
           </radialGradient>
 
-          <radialGradient id={`accentGrad-${uid}`} cx="35%" cy="25%" r="75%">
-            <stop offset="0%" stopColor="#7DD3FC" />
-            <stop offset="55%" stopColor="#0284C7" />
+          <radialGradient id={`accentGrad-${uid}`} cx="34%" cy="24%" r="76%">
+            <stop offset="0%" stopColor="#BAE6FD" />
+            <stop offset="50%" stopColor="#0284C7" />
             <stop offset="100%" stopColor="#0369A1" />
           </radialGradient>
 
-          <radialGradient id={`limbGrad-${uid}`} cx="32%" cy="26%" r="74%">
-            <stop offset="0%" stopColor="#A9C8E8" />
-            <stop offset="55%" stopColor="#5579A1" />
-            <stop offset="100%" stopColor="#22364F" />
+          <radialGradient id={`limbGrad-${uid}`} cx="32%" cy="24%" r="75%">
+            <stop offset="0%" stopColor="#CBE3FA" />
+            <stop offset="52%" stopColor="#5D84B0" />
+            <stop offset="100%" stopColor="#243C5A" />
           </radialGradient>
 
-          <radialGradient id={`metalGrad-${uid}`} cx="30%" cy="25%" r="75%">
-            <stop offset="0%" stopColor="#CBD5E1" />
+          <radialGradient id={`metalGrad-${uid}`} cx="30%" cy="24%" r="76%">
+            <stop offset="0%" stopColor="#E2E8F0" />
             <stop offset="50%" stopColor="#64748B" />
             <stop offset="100%" stopColor="#1E293B" />
           </radialGradient>
 
           <linearGradient id={`holoGrad-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#BAE6FD" stopOpacity="0.92" />
-            <stop offset="50%" stopColor="#38BDF8" stopOpacity="0.42" />
-            <stop offset="100%" stopColor="#0284C7" stopOpacity="0.88" />
+            <stop offset="0%" stopColor="#E0F2FE" stopOpacity="0.95" />
+            <stop offset="50%" stopColor="#38BDF8" stopOpacity="0.52" />
+            <stop offset="100%" stopColor="#0284C7" stopOpacity="0.9" />
           </linearGradient>
         </defs>
 
-        <ellipse className="rig-floor-shadow" cx="100" cy="204" rx="34" ry="6.5" fill="rgba(2, 6, 23, 0.42)" />
-
+        {/* Seamless 3D Legs anchored deep in hip sockets (NO ground cover/circle shade) */}
         <g className="rig-leg-left">
           <rect x="74" y="140" width="19" height="50" rx="9.5" fill={`url(#limbGrad-${uid})`} />
           <rect x="68" y="182" width="26" height="14" rx="7" fill={`url(#suitGrad-${uid})`} />
@@ -76,7 +75,6 @@
           <circle cx="36" cy="60" r="10.5" fill={`url(#limbGrad-${uid})`} />
           {variant === 'atlas' && (
             <g className="rig-pin-beacon">
-              <ellipse cx="34" cy="50" rx="12" ry="4" fill="#38BDF8" />
               <path
                 d="M 34 14 C 24 14, 17 21, 17 30 C 17 41, 34 50, 34 50 C 34 50, 51 41, 51 30 C 51 21, 44 14, 34 14 Z"
                 fill={`url(#accentGrad-${uid})`}
@@ -88,6 +86,8 @@
 
         <g className="rig-torso">
           <rect x="52" y="34" width="96" height="132" rx="48" fill={`url(#bodyGrad-${uid})`} />
+          {/* Specular 3D rim highlight */}
+          <ellipse cx="78" cy="56" rx="14" ry="7" transform="rotate(-24 78 56)" fill="rgba(255,255,255,0.28)" />
           <path
             d="M 53 102 C 66 116, 134 116, 147 102 L 147 124 C 147 150, 128 166, 100 166 C 72 166, 53 150, 53 124 Z"
             fill={`url(#suitGrad-${uid})`}
@@ -129,8 +129,8 @@
 
             {variant === 'chrono' && (
               <g className="rig-glasses">
-                <circle cx="83" cy="88" r="16" stroke="#1E3A5F" strokeWidth="4.5" fill="rgba(186, 230, 253, 0.18)" />
-                <circle cx="117" cy="88" r="16" stroke="#1E3A5F" strokeWidth="4.5" fill="rgba(186, 230, 253, 0.18)" />
+                <circle cx="83" cy="88" r="16" stroke="#1E3A5F" strokeWidth="4.5" fill="rgba(186, 230, 253, 0.22)" />
+                <circle cx="117" cy="88" r="16" stroke="#1E3A5F" strokeWidth="4.5" fill="rgba(186, 230, 253, 0.22)" />
                 <line x1="99" y1="88" x2="101" y2="88" stroke="#1E3A5F" strokeWidth="4.5" />
               </g>
             )}

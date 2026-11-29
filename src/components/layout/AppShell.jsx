@@ -1,3 +1,4 @@
+﻿import { MascotMomentumCompanion } from '../ui/MascotMomentumCompanion';
 import { Outlet } from 'react-router-dom';
 import { Header } from './Header';
 import { BottomNav } from './BottomNav';
@@ -10,6 +11,7 @@ export function AppShell() {
       <main className="main-content" role="main">
         <Outlet />
       </main>
+      <MascotMomentumCompanion />
       <BottomNav />
       <Sidebar />
     </div>

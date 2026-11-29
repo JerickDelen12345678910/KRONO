@@ -276,7 +276,7 @@ export function CorUpload() {
               <span className="cor-main">
                 <b>{subjectTitle(s)}</b>
                 <small>{`${daysLabel(s.days)} · ${timeRange(s)}`}</small>
-                <small>{`${detailLine(s)} · 🔔 ${label}`}</small>
+                <small className="d-inline-flex align-items-center gap-1">{`${detailLine(s)} · `}<Icon name="bell" size={13} aria-hidden="true" />{` ${label}`}</small>
               </span>
               {created.includes(s.id) && <Pill variant="ok">Created</Pill>}
             </div>
@@ -312,4 +312,5 @@ export function CorUpload() {
     </div>
   );
 }
+
 
