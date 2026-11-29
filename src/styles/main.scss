@@ -3034,137 +3034,215 @@ header.header.krono-header { position: sticky !important; top: 0 !important; z-i
 .krono-skel-input { height: 42px; border-radius: 12px; display: block; background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(56,189,248,0.26) 50%, rgba(148,163,184,0.16) 75%); background-size: 200% 100%; animation: kronoSkeletonShimmer 1.3s ease-in-out infinite; }
 .krono-skel-map-canvas { height: 230px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(56,189,248,0.26) 50%, rgba(148,163,184,0.16) 75%); background-size: 200% 100%; animation: kronoSkeletonShimmer 1.3s ease-in-out infinite; }
 .krono-skel-avatar { width: 72px; height: 72px; border-radius: 24px; background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(56,189,248,0.26) 50%, rgba(148,163,184,0.16) 75%); background-size: 200% 100%; animation: kronoSkeletonShimmer 1.3s ease-in-out infinite; }
-/* krono-v4-exact-ui */
-/* 1. Home Overview: Zero boxes, zero borders — elevated numbers & typography only */
+
+/* krono-v5-exact-ui */
+/* 1. Home Overview: Restore clean original card design + refined border line + subtly elevated info */
 .home-overview, .overview-card, .kpi-grid, .stats-grid, .overview-grid, main.main > div > .ui-card:first-child {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding-left: 2px !important;
-  padding-right: 2px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05) !important;
+  padding: 14px !important;
 }
 .kpi-grid > *, .stats-grid > *, .overview-grid > *, .kpi-card, .stat-card, .overview-item {
-  background: transparent !important;
-  border: none !important;
+  background: var(--surface, rgba(148, 163, 184, 0.06)) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
   box-shadow: none !important;
-  padding: 6px 4px !important;
 }
 .kpi-label, .stat-label, .metric-label, .overview-item small, .overview-item span:first-child {
-  font-size: 0.86rem !important;
+  font-size: 0.82rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.01em !important;
-  opacity: 0.88 !important;
+  opacity: 0.85 !important;
 }
 .kpi-value, .stat-value, .metric-value, .overview-number, .overview-item b, .overview-item strong {
-  font-size: 2.15rem !important;
-  line-height: 1.12 !important;
-  font-weight: 900 !important;
-  letter-spacing: -0.03em !important;
-  color: #0f172a !important;
-  margin: 4px 0 !important;
-  display: block !important;
+  font-size: 1.65rem !important;
+  line-height: 1.18 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: #1d4ed8 !important;
+  margin: 3px 0 !important;
 }
 [data-theme="dark"] .kpi-value, [data-theme="dark"] .stat-value, [data-theme="dark"] .metric-value, [data-theme="dark"] .overview-number, [data-theme="dark"] .overview-item b, [data-theme="dark"] .overview-item strong {
-  color: #f8fafc !important;
+  color: #38bdf8 !important;
 }
 
-/* 2. Schedule Table Event Block: Inverted Contrast (White in Dark Mode, Black in Light Mode) */
+/* 2. Schedule Table Event Block: Rich Design + Highlighted Info + Theme Contrast */
+/* Dark Mode App -> Styled Ice-White / Sky-Tint Event Card with Royal Blue Accent & Highlighted Info */
 [data-theme="dark"] .tl-event, [data-theme="dark"] .timeline-event, [data-theme="dark"] .sched-event, [data-theme="dark"] .day-event, [data-theme="dark"] [class*="timeline"] [class*="event"], [data-theme="dark"] [class*="sched"] [class*="block"] {
-  background: #ffffff !important;
-  color: #090d16 !important;
-  border: 1px solid rgba(15, 23, 42, 0.14) !important;
-  border-left: 4px solid #2563eb !important;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32) !important;
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 55%, #dbeafe 100%) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(37, 99, 235, 0.28) !important;
+  border-left: 5px solid #2563eb !important;
+  border-radius: 16px !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 5px !important;
 }
-[data-theme="dark"] .tl-event *, [data-theme="dark"] .timeline-event *, [data-theme="dark"] .sched-event *, [data-theme="dark"] .day-event *, [data-theme="dark"] [class*="timeline"] [class*="event"] * {
-  color: #090d16 !important;
+[data-theme="dark"] .tl-event b, [data-theme="dark"] .tl-event strong, [data-theme="dark"] .timeline-event b, [data-theme="dark"] .timeline-event strong, [data-theme="dark"] [class*="timeline"] [class*="event"] b, [data-theme="dark"] [class*="timeline"] [class*="event"] strong {
+  color: #0f172a !important;
+  font-size: 1.12rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.01em !important;
 }
-:root:not([data-theme="dark"]) .tl-event, :root:not([data-theme="dark"]) .timeline-event, :root:not([data-theme="dark"]) .sched-event, :root:not([data-theme="dark"]) .day-event, :root:not([data-theme="dark"]) [class*="timeline"] [class*="event"], :root:not([data-theme="dark"]) [class*="sched"] [class*="block"] {
-  background: #090d16 !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-left: 4px solid #38bdf8 !important;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24) !important;
-}
-:root:not([data-theme="dark"]) .tl-event *, :root:not([data-theme="dark"]) .timeline-event *, :root:not([data-theme="dark"]) .sched-event *, :root:not([data-theme="dark"]) .day-event *, :root:not([data-theme="dark"]) [class*="timeline"] [class*="event"] * {
-  color: #ffffff !important;
+[data-theme="dark"] .tl-event small, [data-theme="dark"] .tl-event span, [data-theme="dark"] .timeline-event small, [data-theme="dark"] .timeline-event span, [data-theme="dark"] [class*="timeline"] [class*="event"] small, [data-theme="dark"] [class*="timeline"] [class*="event"] span {
+  color: #1e3a8a !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
 }
 
-/* 3. Clean Editorial Information Card in Fitness */
-.krono-info-basis-card {
-  margin-top: 14px;
-  padding: 16px;
+/* Light Mode App -> KRONO Deep Navy-Blue Event Card (Matching App Dark Theme Blue, Not Pitch Black) */
+:root:not([data-theme="dark"]) .tl-event, :root:not([data-theme="dark"]) .timeline-event, :root:not([data-theme="dark"]) .sched-event, :root:not([data-theme="dark"]) .day-event, :root:not([data-theme="dark"]) [class*="timeline"] [class*="event"], :root:not([data-theme="dark"]) [class*="sched"] [class*="block"] {
+  background: linear-gradient(135deg, #0f1f3d 0%, #172e59 55%, #1e3a8a 100%) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(56, 189, 248, 0.38) !important;
+  border-left: 5px solid #38bdf8 !important;
+  border-radius: 16px !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 10px 24px rgba(15, 31, 61, 0.24), inset 0 1px 0 rgba(125, 211, 252, 0.18) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 5px !important;
+}
+:root:not([data-theme="dark"]) .tl-event b, :root:not([data-theme="dark"]) .tl-event strong, :root:not([data-theme="dark"]) .timeline-event b, :root:not([data-theme="dark"]) .timeline-event strong, :root:not([data-theme="dark"]) [class*="timeline"] [class*="event"] b, :root:not([data-theme="dark"]) [class*="timeline"] [class*="event"] strong {
+  color: #ffffff !important;
+  font-size: 1.12rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.01em !important;
+}
+:root:not([data-theme="dark"]) .tl-event small, :root:not([data-theme="dark"]) .tl-event span, :root:not([data-theme="dark"]) .timeline-event small, :root:not([data-theme="dark"]) .timeline-event span, :root:not([data-theme="dark"]) [class*="timeline"] [class*="event"] small, :root:not([data-theme="dark"]) [class*="timeline"] [class*="event"] span {
+  color: #bae6fd !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+}
+
+/* 3. Formal & Professional Fitness Clinical Reference Card */
+.krono-formal-clinical-card {
+  margin-top: 16px;
+  padding: 18px;
   border-radius: 16px;
-  background: var(--surface, rgba(148, 163, 184, 0.06));
+  background: var(--card);
   border: 1px solid var(--line);
+  border-top: 3px solid #2563eb;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
-.krono-info-basis-tag {
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  opacity: 0.65;
+.krono-formal-clinical-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.krono-formal-kicker {
   display: block;
-  margin-bottom: 2px;
-}
-.krono-info-basis-header h4 {
-  margin: 0;
-  font-size: 15.5px;
+  font-size: 10px;
   font-weight: 800;
-  color: var(--text) !important;
+  letter-spacing: 0.09em;
+  color: #2563eb;
+  margin-bottom: 3px;
 }
-.krono-info-basis-lead {
+[data-theme="dark"] .krono-formal-kicker { color: #60a5fa; }
+.krono-formal-clinical-head h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+.krono-formal-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  white-space: nowrap;
+}
+[data-theme="dark"] .krono-formal-badge { color: #93c5fd; background: rgba(59, 130, 246, 0.16); }
+.krono-formal-summary {
   margin: 0;
   font-size: 13px;
-  line-height: 1.5;
-  opacity: 0.85;
-  color: var(--text) !important;
+  line-height: 1.55;
+  color: var(--text);
+  opacity: 0.88;
 }
-.krono-info-basis-metrics {
+.krono-formal-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
-.krono-info-metric-val {
+.krono-formal-cell {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface, rgba(148, 163, 184, 0.07));
+  border: 1px solid var(--line);
+}
+.krono-formal-cell-label {
   display: block;
-  font-size: 15px;
+  font-size: 9.5px;
   font-weight: 800;
-  color: var(--text) !important;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  margin-bottom: 4px;
 }
-.krono-info-metric-lbl {
+.krono-formal-cell-val {
   display: block;
-  font-size: 11.5px;
-  opacity: 0.72;
-  color: var(--text) !important;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text);
 }
-.krono-info-basis-points {
+.krono-formal-cell-sub {
+  display: block;
+  font-size: 11px;
+  opacity: 0.72;
+  margin-top: 2px;
+}
+.krono-formal-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
-.krono-info-point strong {
+.krono-formal-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.krono-formal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2563eb;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+.krono-formal-item strong {
   display: block;
   font-size: 13px;
   font-weight: 700;
-  color: var(--text) !important;
+  color: var(--text);
+  margin-bottom: 2px;
 }
-.krono-info-point span {
-  display: block;
+.krono-formal-item p {
+  margin: 0;
   font-size: 12.5px;
-  line-height: 1.45;
+  line-height: 1.48;
   opacity: 0.8;
-  color: var(--text) !important;
 }
-.krono-info-basis-link {
+.krono-formal-footer {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.krono-formal-citation {
   font-size: 12px;
   font-weight: 700;
-  opacity: 0.85;
-  color: var(--text) !important;
-  text-decoration: underline;
-  padding-top: 4px;
+  color: #2563eb;
+  text-decoration: none;
 }
+[data-theme="dark"] .krono-formal-citation { color: #60a5fa; }
