@@ -42,7 +42,7 @@ function startedLabel(iso) {
   if (Number.isNaN(dt.getTime())) return 'Started earlier';
   const hh = String(dt.getHours()).padStart(2, '0');
   const mm = String(dt.getMinutes()).padStart(2, '0');
-  return `${shortDate(toLocalDate(dt))} Â· ${to12h(`${hh}:${mm}`)}`;
+  return `${shortDate(toLocalDate(dt))} • ${to12h(`${hh}:${mm}`)}`;
 }
 
 async function extractTextFromProgramFile(file) {
@@ -185,7 +185,7 @@ export function Fitness() {
     if (!proteinForm.bodyFat.trim()) return { valid: false, warning: '' };
     const bf = Number(proteinForm.bodyFat);
     if (!Number.isFinite(bf) || bf < 3 || bf > 60) {
-      return { valid: false, warning: 'Enter 3â€“60% (using total body weight for now)' };
+      return { valid: false, warning: 'Enter 3-60% (using total body weight for now)' };
     }
     return { valid: true, warning: '' };
   }, [proteinForm.bodyFat]);
@@ -240,7 +240,7 @@ export function Fitness() {
       perMealG,
       leucineThresholdG,
       proteinKcal,
-      factorRange: `${minFactor.toFixed(1)}â€“${maxFactor.toFixed(1)} g/kg`,
+      factorRange: `${minFactor.toFixed(1)}-${maxFactor.toFixed(1)} g/kg`,
       basisLabel,
     };
   }, [proteinForm]);
@@ -331,7 +331,7 @@ export function Fitness() {
   let emptyText = `No ${activeCategory} workout today.`;
   if (todayPlan.length === 0) {
     emptyText = next
-      ? `Next: ${shortDate(next.date)} Â· ${to12h(next.startTime)} Â· ${next.workout?.name || 'Workout'}`
+      ? `Next: ${shortDate(next.date)} • ${to12h(next.startTime)} • ${next.workout?.name || 'Workout'}`
       : 'No workout scheduled today.';
   }
 
@@ -366,7 +366,7 @@ export function Fitness() {
               </Card>
             )}
 
-            <Card variant="fit" header={<>Todayâ€™s workout {activeCategory && <Pill variant="fit">{activeCategory}</Pill>}</>}>
+            <Card variant="fit" header={<>Today's workout {activeCategory && <Pill variant="fit">{activeCategory}</Pill>}</>}>
               <div className="mb-3">
                 <FilterChips options={CATEGORY_OPTIONS} value={activeCategory} onChange={setCategory} label="Workout category" />
               </div>
@@ -406,7 +406,7 @@ export function Fitness() {
                   loading={scanningProgram}
                   onClick={() => programInputRef.current?.click()}
                 >
-                  {scanningProgram ? 'Scanning programâ€¦' : 'Upload PDF / Photo Program'}
+                  {scanningProgram ? 'Scanning program...' : 'Upload PDF / Photo Program'}
                 </Button>
                 {scanResultMsg && <small className="form-msg" role="status">{scanResultMsg}</small>}
               </div>
@@ -472,9 +472,9 @@ export function Fitness() {
                   <label className="form-field">
                     Training / wk
                     <select value={proteinForm.training} onChange={(e) => setProteinForm((f) => ({ ...f, training: e.target.value }))}>
-                      <option value="3">2â€“3 days</option>
+                      <option value="3">2-3 days</option>
                       <option value="4">4 days</option>
-                      <option value="5">5â€“6 days</option>
+                      <option value="5">5-6 days</option>
                     </select>
                   </label>
 
@@ -505,11 +505,11 @@ export function Fitness() {
                   <div className="krono-macro-box">
                     <small>Per meal</small>
                     <b>{proteinTargets.perMealG}g</b>
-                    <span>â‰¥{proteinTargets.leucineThresholdG}g MPS</span>
+                    <span>>={proteinTargets.leucineThresholdG}g MPS</span>
                   </div>
                   <div className="krono-macro-box">
                     <small>Optimal range</small>
-                    <b>{proteinTargets.minG}â€“{proteinTargets.maxG}g</b>
+                    <b>{proteinTargets.minG}-{proteinTargets.maxG}g</b>
                     <span>{proteinTargets.basisLabel}</span>
                   </div>
                   <div className="krono-macro-box">
@@ -529,6 +529,16 @@ export function Fitness() {
                     <li><b>Max Muscle Protein Synthesis:</b> Splitting intake into {proteinForm.meals} meals hits the ~{proteinTargets.leucineThresholdG}g/meal leucine trigger every 3–4 hours.</li>
                     <li><b>Higher Thermic Effect:</b> Protein burns ~20–30% of its calories during digestion and keeps hunger low all day.</li>
                   </ul>
+              <div className="krono-evidence-link-box" style={{ marginTop: "10px", paddingTop: "10px", borderTop: "1px dashed rgba(37, 99, 235, 0.25)" }}>
+                <a
+                  href="https://pubmed.ncbi.nlm.nih.gov/28698222/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 700, fontSize: "12.5px", color: "#2563eb", textDecoration: "underline" }}
+                >
+                  View ISSN &amp; Morton et al. (2018) Clinical Study -&gt;
+                </a>
+              </div>
                 </div>
               </div>
             </Card>
@@ -546,7 +556,7 @@ export function Fitness() {
             </Card>
 
             <Card variant="fit" header={<>History {data.history.length > 0 && <span>{data.history.length}</span>}</>}>
-              {data.loading && <p className="empty-hint" role="status">Loadingâ€¦</p>}
+              {data.loading && <p className="empty-hint" role="status">Loading...</p>}
               {!data.loading && recentRows.length === 0 && (
                 <p className="empty-hint mb-0">No completed workouts yet.</p>
               )}

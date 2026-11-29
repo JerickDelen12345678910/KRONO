@@ -37,6 +37,7 @@ export function Header() {
   const [query, setQuery] = useState('');
   const [popover, setPopover] = useState({ kind: null, navKey: '' });
   const [snoozingId, setSnoozingId] = useState(null);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [reload, setReload] = useState(0);
   const [index, setIndex] = useState({ schedules: [], places: [], workouts: [], scheduled: [] });
 
@@ -292,14 +293,49 @@ export function Header() {
           )}
         </div>
 
-        <button
-          type="button"
-          className="avatar krono-avatar-ring"
-          onClick={() => navigate('/account')}
-          aria-label="Account"
-        >
-          {user?.photoURL ? <img src={user.photoURL} alt="" referrerPolicy="no-referrer" /> : (first[0] || 'K')}
-        </button>
+        <div style={{ position: "relative" }}>
+          <button
+            type="button"
+            className="avatar krono-avatar-ring"
+            onClick={() => setProfileOpen((v) => !v)}
+            aria-label="Profile & Account Info"
+            title="Tap to view profile & account link"
+          >
+            {user?.photoURL ? <img src={user.photoURL} alt="" referrerPolicy="no-referrer" /> : (first[0] || "K")}
+          </button>
+          {profileOpen && (
+            <div
+              className="krono-pop-in"
+              style={{
+                position: "absolute",
+                right: 0,
+                top: "48px",
+                width: "250px",
+                padding: "14px",
+                borderRadius: "18px",
+                background: "var(--card)",
+                border: "1.5px solid rgba(56, 189, 248, 0.45)",
+                boxShadow: "0 16px 36px rgba(2, 6, 23, 0.28)",
+                zIndex: 80
+              }}
+            >
+              <div style={{ fontWeight: 800, fontSize: "14px", marginBottom: "2px" }}>
+                {profile?.displayName || user?.displayName || "KRONO Student Athlete"}
+              </div>
+              <div style={{ fontSize: "12px", opacity: 0.8, marginBottom: "10px", lineHeight: 1.4 }}>
+                Your schedule, protein targets, and saved routes are synced. Tap below to view &amp; customize your full profile.
+              </div>
+              <Button
+                size="sm"
+                variant="primary"
+                fullWidth
+                onClick={() => { setProfileOpen(false); navigate("/account"); }}
+              >
+                View Full Profile -&gt;
+              </Button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );
