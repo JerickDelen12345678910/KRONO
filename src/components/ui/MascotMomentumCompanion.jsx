@@ -15,8 +15,11 @@ function resolveCompanion(pathname) {
   return { variant: "chrono", action: "wave", label: "Schedule" };
 }
 
+const ALLOWED_PREFIXES = ["/schedule", "/fitness", "/map"];
+
 export function MascotMomentumCompanion() {
   const { pathname } = useLocation();
+  const isVisible = ALLOWED_PREFIXES.some((p) => pathname.startsWith(p));
   const companion = resolveCompanion(pathname);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [rot, setRot] = useState(0);
@@ -97,6 +100,8 @@ export function MascotMomentumCompanion() {
     };
     rafRef.current = requestAnimationFrame(step);
   };
+
+  if (!isVisible) return null;
 
   return (
     <div
