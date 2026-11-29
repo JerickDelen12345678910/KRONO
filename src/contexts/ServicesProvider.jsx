@@ -4,7 +4,6 @@ import { useAuth } from './AuthContext';
 import { ServicesContext } from './ServicesContext';
 import { createRepositories, createMemoryStore, createIndexedDBAdapterFactory, openUserDB, closeUserDB } from '../repositories/index.js';
 import { createServices } from '../services/index.js';
-import { seedDemoData } from '../services/demoSeed.js';
 import { createDefaultReminderAdapter } from '../reminders/index.js';
 import { loadReminderSettings, saveReminderSettings } from '../lib/reminderSettingsStorage.js';
 import { createDefaultSyncAdapter, MemoryCursorStore, IndexedDBCursorStore } from '../sync/index.js';
@@ -39,7 +38,7 @@ export function ServicesProvider({ children }) {
       }),
       syncCursors: demo ? new MemoryCursorStore() : new IndexedDBCursorStore(openUserDB(uid)),
     });
-    (demo ? seedDemoData(services) : Promise.resolve())
+    (demo ? Promise.resolve() : Promise.resolve())
       .then(() => services.reminders.sync())   // seeded demo data must get its reminders too (idempotent, never rejects)
       .then(() => { if (alive) setReady({ uid, services }); });
     // Stop the reminder timers and the sync loop of these services (sign-out, StrictMode's double effect) so two

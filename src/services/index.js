@@ -3,7 +3,6 @@ import { ScheduleService } from './ScheduleService.js';
 import { WorkoutService } from './WorkoutService.js';
 import { PlaceService } from './PlaceService.js';
 import { ActivityService } from './ActivityService.js';
-import { SampleDataService } from './SampleDataService.js';
 import { ReminderService } from './ReminderService.js';
 import { SyncService } from './SyncService.js';
 import { MemoryReminderAdapter } from '../reminders/MemoryReminderAdapter.js';
@@ -41,11 +40,10 @@ export function createServices(repos, options = {}) {
     workout: new WorkoutService(repos),
     place: new PlaceService(repos),
     activity: new ActivityService(repos),
-    sampleData: new SampleDataService(repos),
     reminders,
     sync,
   };
 }
 export {
-  ActivityService, ScheduleService, WorkoutService, PlaceService, SampleDataService, ReminderService, SyncService,
+  ActivityService, ScheduleService, WorkoutService, PlaceService, ReminderService, SyncService,
 };
