@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react(), pwaLite()],
   build: {
     sourcemap: false,
-    minify: 'esbuild',
+    minify: true,
     target: 'es2020',
     cssCodeSplit: true,
     chunkSizeWarningLimit: 800,
