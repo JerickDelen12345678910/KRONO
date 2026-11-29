@@ -135,12 +135,27 @@ export function CorUpload() {
       return;
     }
     setBusy(true);
-    setError('');
+    setError("");
     const made = [...created];
     let first = focus;
     try {
+      const existingList = await schedule.list().catch(() => []);
+      const sigSet = new Set(
+        existingList.map((ex) => {
+          const daysSig = Array.isArray(ex.repeat?.daysOfWeek) ? [...ex.repeat.daysOfWeek].sort().join(",") : "";
+          return `${String(ex.title || "").trim().toUpperCase()}|${ex.startTime || ""}|${ex.endTime || ""}|${daysSig}`;
+        })
+      );
       for (const item of plan.items) {
-        const saved = await schedule.create(item.input);
+        const inp = item.input;
+        const daysSig = Array.isArray(inp.repeat?.daysOfWeek) ? [...inp.repeat.daysOfWeek].sort().join(",") : "";
+        const sig = `${String(inp.title || "").trim().toUpperCase()}|${inp.startTime || ""}|${inp.endTime || ""}|${daysSig}`;
+        if (sigSet.has(sig)) {
+          made.push(item.id);
+          continue;
+        }
+        sigSet.add(sig);
+        const saved = await schedule.create(inp);
         made.push(item.id);
         const d = saved?.repeat ? focusDate(saved, today) : null;
         if (d && (!first || d < first)) first = d;
@@ -151,7 +166,7 @@ export function CorUpload() {
     } catch (e) {
       setCreated(made);
       setFocus(first);
-      setError(handleError(e, 'cor-create'));
+      setError(handleError(e, "cor-create"));
     } finally {
       setBusy(false);
     }

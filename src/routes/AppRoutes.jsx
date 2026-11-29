@@ -1,3 +1,4 @@
+import { PageSkeleton } from '../components/ui/Skeleton';
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AppShell } from '../components/layout/AppShell';
@@ -17,13 +18,7 @@ const WorkoutSession = lazy(() => import('../pages/WorkoutSession').then((m) => 
 const MapPage = lazy(() => import('../pages/MapPage').then((m) => ({ default: m.MapPage })));
 const Account = lazy(() => import('../pages/Account').then((m) => ({ default: m.Account })));
 
-function PageLoader() {
-  return (
-    <div className="d-flex justify-content-center align-items-center py-5" role="status">
-      <div className="spinner-border text-primary" aria-label="Loading page" />
-    </div>
-  );
-}
+function PageLoader() { return <PageSkeleton />; }
 
 export function AppRoutes() {
   return (
