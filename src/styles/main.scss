@@ -3036,39 +3036,6 @@ header.header.krono-header { position: sticky !important; top: 0 !important; z-i
 .krono-skel-avatar { width: 72px; height: 72px; border-radius: 24px; background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(56,189,248,0.26) 50%, rgba(148,163,184,0.16) 75%); background-size: 200% 100%; animation: kronoSkeletonShimmer 1.3s ease-in-out infinite; }
 
 /* krono-v5-exact-ui */
-/* 1. Home Overview: Restore clean original card design + refined border line + subtly elevated info */
-.home-overview, .overview-card, .kpi-grid, .stats-grid, .overview-grid, main.main > div > .ui-card:first-child {
-  background: var(--card) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 20px !important;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05) !important;
-  padding: 14px !important;
-}
-.kpi-grid > *, .stats-grid > *, .overview-grid > *, .kpi-card, .stat-card, .overview-item {
-  background: var(--surface, rgba(148, 163, 184, 0.06)) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 14px !important;
-  padding: 12px 14px !important;
-  box-shadow: none !important;
-}
-.kpi-label, .stat-label, .metric-label, .overview-item small, .overview-item span:first-child {
-  font-size: 0.82rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.01em !important;
-  opacity: 0.85 !important;
-}
-.kpi-value, .stat-value, .metric-value, .overview-number, .overview-item b, .overview-item strong {
-  font-size: 1.65rem !important;
-  line-height: 1.18 !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.02em !important;
-  color: #1d4ed8 !important;
-  margin: 3px 0 !important;
-}
-[data-theme="dark"] .kpi-value, [data-theme="dark"] .stat-value, [data-theme="dark"] .metric-value, [data-theme="dark"] .overview-number, [data-theme="dark"] .overview-item b, [data-theme="dark"] .overview-item strong {
-  color: #38bdf8 !important;
-}
-
 /* 2. Schedule Table Event Block: Rich Design + Highlighted Info + Theme Contrast */
 /* Dark Mode App -> Styled Ice-White / Sky-Tint Event Card with Royal Blue Accent & Highlighted Info */
 [data-theme="dark"] .tl-event, [data-theme="dark"] .timeline-event, [data-theme="dark"] .sched-event, [data-theme="dark"] .day-event, [data-theme="dark"] [class*="timeline"] [class*="event"], [data-theme="dark"] [class*="sched"] [class*="block"] {
