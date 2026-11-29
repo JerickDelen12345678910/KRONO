@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "check": "node scripts/check-all.mjs",
     "cap:sync": "npm run build && npx cap sync android",
-    "cap:android": "npx cap open android"
+    "cap:android": "npx cap open android",
+    "release:apk": "powershell -ExecutionPolicy Bypass -File scripts/release-apk.ps1"
   },
   "dependencies": {
     "@capacitor/core": "^8.0.0",
