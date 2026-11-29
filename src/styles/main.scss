@@ -3035,3 +3035,18 @@ header.header.krono-header { position: sticky !important; top: 0 !important; z-i
 [data-theme="dark"] .kpi-value, [data-theme="dark"] .stat-value, [data-theme="dark"] .metric-value, [data-theme="dark"] .overview-number {
   color: #38bdf8 !important;
 }
+/* Accurate Page-Matched Skeleton Loaders */
+@keyframes kronoSkeletonShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.krono-skel-row { display: flex; align-items: center; gap: 10px; }
+.krono-skel-line { height: 13px; border-radius: 999px; display: block; background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(56,189,248,0.26) 50%, rgba(148,163,184,0.16) 75%); background-size: 200% 100%; animation: kronoSkeletonShimmer 1.3s ease-in-out infinite; }
+.krono-skel-overview-highlight { border: 1.5px solid rgba(56, 189, 248, 0.38) !important; background: linear-gradient(145deg, rgba(37, 99, 235, 0.06) 0%, rgba(14, 165, 233, 0.03) 100%) !important; }
+.krono-skel-pills { display: flex; gap: 8px; }
+.krono-skel-pill { width: 76px; height: 32px; border-radius: 999px; background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(56,189,248,0.26) 50%, rgba(148,163,184,0.16) 75%); background-size: 200% 100%; animation: kronoSkeletonShimmer 1.3s ease-in-out infinite; }
+.krono-skel-timeline-row { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; }
+.krono-skel-time { height: 14px; border-radius: 6px; background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(56,189,248,0.26) 50%, rgba(148,163,184,0.16) 75%); background-size: 200% 100%; animation: kronoSkeletonShimmer 1.3s ease-in-out infinite; }
+.krono-skel-event { height: 54px; border-radius: 14px; background: linear-gradient(90deg, rgba(30,58,138,0.18) 25%, rgba(56,189,248,0.28) 50%, rgba(30,58,138,0.18) 75%); background-size: 200% 100%; animation: kronoSkeletonShimmer 1.3s ease-in-out infinite; }
+.krono-skel-event.tall { height: 82px; }
+.krono-skel-chart { height: 150px; border-radius: 14px; background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(56,189,248,0.26) 50%, rgba(148,163,184,0.16) 75%); background-size: 200% 100%; animation: kronoSkeletonShimmer 1.3s ease-in-out infinite; }
+.krono-skel-input { height: 42px; border-radius: 12px; display: block; background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(56,189,248,0.26) 50%, rgba(148,163,184,0.16) 75%); background-size: 200% 100%; animation: kronoSkeletonShimmer 1.3s ease-in-out infinite; }
+.krono-skel-map-canvas { height: 230px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(56,189,248,0.26) 50%, rgba(148,163,184,0.16) 75%); background-size: 200% 100%; animation: kronoSkeletonShimmer 1.3s ease-in-out infinite; }
+.krono-skel-avatar { width: 72px; height: 72px; border-radius: 24px; background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(56,189,248,0.26) 50%, rgba(148,163,184,0.16) 75%); background-size: 200% 100%; animation: kronoSkeletonShimmer 1.3s ease-in-out infinite; }

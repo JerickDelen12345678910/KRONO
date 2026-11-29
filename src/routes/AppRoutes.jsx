@@ -18,7 +18,7 @@ const WorkoutSession = lazy(() => import('../pages/WorkoutSession').then((m) => 
 const MapPage = lazy(() => import('../pages/MapPage').then((m) => ({ default: m.MapPage })));
 const Account = lazy(() => import('../pages/Account').then((m) => ({ default: m.Account })));
 
-function PageLoader() { return <PageSkeleton />; }
+function PageLoader() { return <PageSkeleton variant="auto" />; }
 
 export function AppRoutes() {
   return (
