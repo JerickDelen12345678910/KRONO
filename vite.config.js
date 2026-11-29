@@ -6,6 +6,8 @@ import { pwaLite } from './vite.pwa.js';
 export default defineConfig({
   plugins: [react(), pwaLite()],
   build: {
+    sourcemap: false,
+    minify: 'esbuild',
     target: 'es2020',
     cssCodeSplit: true,
     chunkSizeWarningLimit: 800,

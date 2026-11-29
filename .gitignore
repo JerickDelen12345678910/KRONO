@@ -29,3 +29,20 @@ dist-ssr
 *.keystore
 *.jks
 releases/*.apk
+
+# === SECURITY: NEVER COMMIT SECRETS OR SIGNING KEYS ===
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+signing.properties
+google-services.json
+GoogleService-Info.plist
+firebase-adminsdk*.json
+serviceAccountKey.json
+releases/*.apk

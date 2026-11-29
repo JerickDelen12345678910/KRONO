@@ -1,3 +1,8 @@
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
 apply plugin: 'com.android.application'
 
 android {
@@ -18,7 +23,8 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
@@ -60,16 +66,16 @@ try {
 
     signingConfigs {
     release {
-        storeFile file('krono-release.keystore')
-        storePassword 'Krono5555555555'
-        keyAlias 'krono'
-        keyPassword "Krono5555555555"
+        storeFile file(keystoreProperties.getProperty("storeFile", "krono-release.keystore"))
+        storePassword keystoreProperties.getProperty("storePassword", System.getenv("KRONO_STOREPASSWORD") ?: "")
+        keyAlias keystoreProperties.getProperty("keyAlias", System.getenv("KRONO_KEYALIAS") ?: "")
+        keyPassword keystoreProperties.getProperty("keyPassword", System.getenv("KRONO_KEYPASSWORD") ?: "")
     }
 }
 buildTypes {
     release {
         signingConfig signingConfigs.release
-        minifyEnabled false
+        minifyEnabled true
         proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
     }
 }
