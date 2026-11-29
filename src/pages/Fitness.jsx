@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useServices } from '../hooks/useServices';
 import { useRemoteChanges } from '../hooks/useRemoteChanges';
@@ -505,7 +505,7 @@ export function Fitness() {
                   <div className="krono-macro-box">
                     <small>Per meal</small>
                     <b>{proteinTargets.perMealG}g</b>
-                    <span>>={proteinTargets.leucineThresholdG}g MPS</span>
+                    <span>&ge;{proteinTargets.leucineThresholdG}g MPS</span>
                   </div>
                   <div className="krono-macro-box">
                     <small>Optimal range</small>
